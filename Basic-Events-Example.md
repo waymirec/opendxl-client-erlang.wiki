@@ -4,6 +4,13 @@ The code for the sample is broken into two main sections.
 
 ### Register Callback to Receive Events
 
+The first section is responsible for subscribing to a specific topic and registering an Event callback for any incoming messages on that topic.
+
+    F = fun({message_in, {_Topic,Message,_}}) -> 
+               io:format("Received Event:", Message#dxlmessage.payload) 
+        end,
+    dxlc:subscribe(Client, ?EVENT_TOPIC, F),
+
 ### Send Events
 
 ### Output

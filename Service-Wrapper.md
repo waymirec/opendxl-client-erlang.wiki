@@ -56,3 +56,35 @@ The results of the query are extracted from the Response that was received and d
         #dxlmessage{type = error, error_code = ErrCode, error_message = ErrMsg} ->
             io:format("Error: ~p (~p).", [ErrMsg, ErrCode]).
     end,
+
+## Output
+The output should appear similar to the following (query for the current weather for zip code 97140):
+
+    C02VCDMNHTD6:opendxl-client-erlang cwaymire$ rebar3 shell
+    ===> Verifying dependencies...
+    ===> Compiling dxlclient
+    Erlang/OTP 20 [erts-9.1.2] [source] [64-bit] [smp:8:8] [ds:8:8:10] [async-threads:0] [hipe] [kernel-poll:false] [dtrace]
+
+    Eshell V9.1.2  (abort with ^G)
+    1> openweather_service_invoker:start().
+    Reading configuration from file: /source/opendxl/opendxl-client-erlang/test/dxlclient.config.
+    Response: #{<<"base">> => <<"stations">>,
+                <<"clouds">> => #{<<"all">> => 1},
+                <<"cod">> => 200,
+                <<"coord">> => #{<<"lat">> => 45.35,<<"lon">> => -122.86},
+                <<"dt">> => 1509262080,<<"id">> => 0,
+                <<"main">> =>
+                    #{<<"humidity">> => 100,<<"pressure">> => 1016,
+                      <<"temp">> => 282.16,<<"temp_max">> => 284.15,
+                      <<"temp_min">> => 280.15},
+                <<"name">> => <<"Sherwood">>,
+                <<"sys">> =>
+                    #{<<"country">> => <<"US">>,<<"id">> => 2277,
+                      <<"message">> => 0.0045,<<"sunrise">> => 1509288445,
+                      <<"sunset">> => 1509325325,<<"type">> => 1},
+                <<"visibility">> => 9656,
+                <<"weather">> =>
+                    [#{<<"description">> => <<"mist">>,<<"icon">> => <<"50n">>,
+                       <<"id">> => 701,<<"main">> => <<"Mist">>}],
+                <<"wind">> => #{<<"deg">> => 170,<<"speed">> => 1.5}}.
+2> 

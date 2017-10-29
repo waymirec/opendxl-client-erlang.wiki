@@ -4,7 +4,7 @@ In this particular case, the [OpenWeatherMap](http://openweathermap.org/) “cur
 
 The code for the sample is broken into two main sections.
 
-##Service Wrapper
+## Service Wrapper
 The service wrapper registers a RequestCallback that will be invoked when "current weather" query Request messages are received.
 
 The actual query (which can be weather by zip code, location, city, etc.) is extracted from the Request message's payload attribute.
@@ -39,7 +39,7 @@ A DXL Response message is created with a payload containing the result of invoki
     end,
     ok.
 
-##Service Invoker
+## Service Invoker
 The following sample shows how the service shown above can be invoked over DXL.
 
 A DXL Request message is created and its payload is set to the query (zip code, location, city, etc.) to perform against the OpenWeatherMap REST API.

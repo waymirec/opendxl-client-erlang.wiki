@@ -12,3 +12,29 @@ The actual query (which can be weather by zip code, location, city, etc.) is ext
 The [OpenWeatherMap REST API](http://openweathermap.org/api) is invoked via HTTP with the query that was received in the DXL request message's payload.
 
 A DXL Response message is created with a payload containing the result of invoking the [OpenWeatherMap REST API](http://openweathermap.org/api) and sent back to the invoking DXL client via dxlc:send_response.
+
+    {ok, Client} = dxlc:start(Config),
+
+    inets:start(),
+    Fun = fun({message_in, {_, Message, ClientIn}}) ->
+              #dxlmessage{payload=Payload} = Message,
+              HttpRequest = {build_url(Payload), [{"Content-Type", "application/json"}]},
+              {ok, {{_Version, ResultCode, ReasonPhrase}, _Headers, Body}} = httpc:request(get, HttpRequest, [], []),
+              case ResultCode of
+                  200 -> dxlc:send_response(ClientIn, Message, list_to_binary(Body));
+                  _ -> dxlc:send_error(ClientIn, Message, #dxlmessage{error_code = ResultCode, error_message = ReasonPhrase})
+              end,
+              ok
+          end,
+
+    inets:start(),
+    ServiceRegistry = #service_registration{type = ?SERVICE_NAME, topics=#{?SERVICE_CURRENT_WEATHER_TOPIC => Fun}},
+    lager:info("Registering service: ~s", [ServiceRegistry#service_registration.type]),
+    {ok, ServiceId} = dxlc:register_service(Client, ServiceRegistry, 10000),
+
+    receive
+        _ ->
+            dxlc:deregister_service_async(Client, ServiceId),
+            exit(normal)
+    end,
+    ok.

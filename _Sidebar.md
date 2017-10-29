@@ -1,3 +1,3 @@
-# Examples
+## Examples
 * Basic Events Example
 * * Foo

@@ -13,7 +13,7 @@ The first section is responsible for subscribing to a specific topic and registe
     dxlc:subscribe(Client, <<"/test/topic">>, F),
 
 ### Send Events
-The second section sends a set amount of Event messages to the DXL fabric.
+The second section sends a set amount of Event messages to the DXL fabric. It then waits for all of the events to be received by the EventCallback that was previously registered.
 
     Self = self(),
     F = fun(N) ->
@@ -31,7 +31,6 @@ The second section sends a set amount of Event messages to the DXL fabric.
             _ -> wait(Count-1)
         end.
 
-It then waits for all of the events to be received by the EventCallback that was previously registered.
 ### Output
     C02VCDMNHTD6:opendxl-client-erlang cwaymire$ rebar3 shell
     ===> Verifying dependencies...

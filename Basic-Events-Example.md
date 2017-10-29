@@ -16,8 +16,11 @@ The first section is responsible for subscribing to a specific topic and registe
 The second section sends a set amount of Event messages to the DXL fabric.
 
     Self = self(),
-    lists:foreach(fun(Num) -> dxlc:send_event(Client, <<"/test/topic">>, list_to_binary(integer_to_list(Num))), Self ! ok end, lists:seq(1, 10)),
-
+    F = fun(N) ->
+            dxlc:send_event(Client, <<"/test/topic">>, list_to_binary(integer_to_list(Num))),
+            Self ! ok
+        end,
+    lists:foreach(F, lists:seq(1, 10)),
     wait(10).
 
     wait(0) ->

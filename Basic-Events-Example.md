@@ -1,6 +1,35 @@
 This sample demonstrates how to register a callback to receive Event messages from the DXL fabric. Once the the callback is registered, the sample sends a set number of Event messages to the fabric and waits for them all to be received by the callback.
 
-### Example
+The code for the sample is broken into two main sections.
+
+### Subscribe/Register
+The first section is responsible for subscribing to a specific topic and registering a callback for any messages that come in for that topic.
+
+    {ok, Config} = dxl_client_conf:read_from_file("/Users/cwaymire/dxlclient.config"),
+    F = fun({message_in, {_Topic,Message,_}}) ->
+           IntVal = list_to_integer(binary_to_list(Message#dxlmessage.payload)),
+           io:format("Received Event: ~p~n", [IntVal]) 
+    end,
+    dxlc:subscribe(Client, <<"/test/topic">>, F),
+
+### Send Events
+The second section sends a set amount of Event messages to the DXL fabric.
+
+    Self = self(),
+    lists:foreach(fun(Num) -> dxlc:send_event(Client, <<"/test/topic">>, list_to_binary(integer_to_list(Num))), Self ! ok end, lists:seq(1, 10)),
+
+    wait(10).
+
+    wait(0) ->
+        ok;
+
+    wait(Count) ->
+        receive
+            _ -> wait(Count-1)
+        end.
+
+It then waits for all of the events to be received by the EventCallback that was previously registered.
+### Output
     C02VCDMNHTD6:opendxl-client-erlang cwaymire$ rebar3 shell
     ===> Verifying dependencies...
     ===> Compiling dxlclient
